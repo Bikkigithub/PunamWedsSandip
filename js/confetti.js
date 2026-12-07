@@ -10,7 +10,7 @@ window.WeddingApp = window.WeddingApp || {};
   function setupConfetti() {
     const canvas = document.getElementById("confetti-canvas");
     const confettiBtn = document.getElementById("confetti-btn");
-    if (!canvas || !confettiBtn) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
     let width = (canvas.width = window.innerWidth);
@@ -118,9 +118,11 @@ window.WeddingApp = window.WeddingApp || {};
       }
     }
 
-    confettiBtn.addEventListener("click", () => {
-      launchCelebration();
-    });
+    if (confettiBtn) {
+      confettiBtn.addEventListener("click", () => {
+        launchCelebration();
+      });
+    }
 
     App.launchCelebration = launchCelebration;
   }

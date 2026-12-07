@@ -32,6 +32,9 @@ window.WeddingApp = window.WeddingApp || {};
     if (typeof App.setupConfetti === "function") {
       App.setupConfetti();
     }
+    if (typeof App.setupBackgroundMusic === "function") {
+      App.setupBackgroundMusic();
+    }
     if (typeof App.setupNavigation === "function") {
       App.setupNavigation();
     }
@@ -59,6 +62,9 @@ window.WeddingApp = window.WeddingApp || {};
 
       if (typeof App.launchCelebration === "function") {
         App.launchCelebration();
+      }
+      if (typeof App.startBackgroundMusic === "function") {
+        App.startBackgroundMusic();
       }
 
       const prefersReduced =
@@ -119,6 +125,9 @@ window.WeddingApp = window.WeddingApp || {};
 
   async function start() {
     setupCoverPage();
+    if (typeof App.setupBackgroundMusic === "function") {
+      App.setupBackgroundMusic();
+    }
     // Ensure URL shows /index.html if served at root /
     if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('/')) {
       const target = window.location.pathname + 'index.html' + window.location.search + window.location.hash;

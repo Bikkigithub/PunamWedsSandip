@@ -124,6 +124,7 @@ const jsModules = [
   'directory.js',
   'petals.js',
   'confetti.js',
+  'music.js',
   'main.js'
 ];
 

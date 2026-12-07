@@ -1,0 +1,21 @@
+{
+  "name": "Punam & Sandip Wedding",
+  "short_name": "Punam & Sandip",
+  "description": "You are invited to celebrate our special day ❤️",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fbe5e0",
+  "theme_color": "#fffcf7",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
