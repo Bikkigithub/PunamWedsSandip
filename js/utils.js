@@ -186,8 +186,8 @@ window.WeddingApp = window.WeddingApp || {};
 
     const groomInitial = groomFirst.charAt(0).toUpperCase() || "G";
     const brideInitial = brideFirst.charAt(0).toUpperCase() || "B";
-    const monogram = `${groomInitial}&${brideInitial}`;
-    const coupleNames = `${groomFirst} & ${brideFirst}`;
+    const monogram = `${brideInitial}&${groomInitial}`;
+    const coupleNames = `${brideFirst} & ${groomFirst}`;
 
     // Ceremony event
     const events = data.events || [];

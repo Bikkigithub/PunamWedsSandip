@@ -193,8 +193,8 @@ window.WeddingApp = window.WeddingApp || {};
 
     const groomInitial = groomFirst.charAt(0).toUpperCase() || "G";
     const brideInitial = brideFirst.charAt(0).toUpperCase() || "B";
-    const monogram = `${groomInitial}&${brideInitial}`;
-    const coupleNames = `${groomFirst} & ${brideFirst}`;
+    const monogram = `${brideInitial}&${groomInitial}`;
+    const coupleNames = `${brideFirst} & ${groomFirst}`;
 
     // Ceremony event
     const events = data.events || [];
@@ -887,7 +887,7 @@ window.WeddingApp = window.WeddingApp || {};
     if (metaDesc && couple.coupleNames) {
       metaDesc.setAttribute(
         "content",
-        `Joyfully celebrating the wedding of ${couple.groomFormal} and ${couple.brideFormal} on ${couple.dateFull}. Explore celebrations, timeline, places directory, and venue map.`,
+        `Joyfully celebrating the wedding of ${couple.brideFormal} and ${couple.groomFormal} on ${couple.dateFull}. Explore celebrations, timeline, places directory, and venue map.`,
       );
     }
 
@@ -897,7 +897,7 @@ window.WeddingApp = window.WeddingApp || {};
 
     const navBrandText = document.getElementById("nav-brand-text");
     if (navBrandText) {
-      navBrandText.innerHTML = `${couple.groomFirst} <span>&amp;</span> ${couple.brideFirst}`;
+      navBrandText.innerHTML = `${couple.brideFirst} <span>&amp;</span> ${couple.groomFirst}`;
     }
 
     const navMonogramLink = document.getElementById("nav-monogram-link");
@@ -913,12 +913,12 @@ window.WeddingApp = window.WeddingApp || {};
       document.getElementById("hero-couple-names") ||
       document.getElementById("invitation-heading");
     if (heroCoupleNames) {
-      heroCoupleNames.innerHTML = `${couple.groomFirst} <span class="ampersand">&amp;</span> ${couple.brideFirst}`;
+      heroCoupleNames.innerHTML = `${couple.brideFirst} <span class="ampersand">&amp;</span> ${couple.groomFirst}`;
     }
 
     const heroFormalNames = document.getElementById("hero-formal-names");
     if (heroFormalNames) {
-      heroFormalNames.textContent = `${couple.groomFormal} & ${couple.brideFormal}`;
+      heroFormalNames.textContent = `${couple.brideFormal} & ${couple.groomFormal}`;
     }
 
     const heroFamilyStatement = document.getElementById(
@@ -926,8 +926,8 @@ window.WeddingApp = window.WeddingApp || {};
     );
     if (heroFamilyStatement) {
       heroFamilyStatement.innerHTML = `
-        ${couple.groomRelation} <strong>${couple.groomFather}</strong><br />
-        and ${couple.brideRelation} <strong>${couple.brideFather}</strong>
+        ${couple.brideRelation} <strong>${couple.brideFather}</strong><br />
+        and ${couple.groomRelation} <strong>${couple.groomFather}</strong>
       `;
     }
 
@@ -938,7 +938,7 @@ window.WeddingApp = window.WeddingApp || {};
 
     const heroLandscapeImg = document.getElementById("hero-landscape-img");
     if (heroLandscapeImg) {
-      heroLandscapeImg.alt = `Couple portrait of ${couple.groomFormal} and ${couple.brideFormal}`;
+      heroLandscapeImg.alt = `Couple portrait of ${couple.brideFormal} and ${couple.groomFormal}`;
     }
 
     // 4. Countdown Target & Calendar Action
@@ -960,7 +960,7 @@ window.WeddingApp = window.WeddingApp || {};
         `${couple.coupleNames} Wedding Ceremony`,
       );
       const calDetails = encodeURIComponent(
-        `Wedding Ceremony of ${couple.groomFormal} and ${couple.brideFormal}\nVenue: ${couple.venueDisplay}\nTime: ${couple.timeDisplay}`,
+        `Wedding Ceremony of ${couple.brideFormal} and ${couple.groomFormal}\nVenue: ${couple.venueDisplay}\nTime: ${couple.timeDisplay}`,
       );
       const calLoc = encodeURIComponent(couple.venueDisplay);
       const evDate =
@@ -1001,13 +1001,13 @@ window.WeddingApp = window.WeddingApp || {};
 
     const couplePortraitImg = document.getElementById("couple-portrait-img");
     if (couplePortraitImg) {
-      couplePortraitImg.alt = `Intimate portrait of ${couple.groomFirst} and ${couple.brideFirst}`;
+      couplePortraitImg.alt = `Intimate portrait of ${couple.brideFirst} and ${couple.groomFirst}`;
     }
 
     // 6. Footer Section
     const footerCoupleName = document.getElementById("footer-couple-name");
     if (footerCoupleName) {
-      footerCoupleName.innerHTML = `${couple.groomFirst} &amp; ${couple.brideFirst}`;
+      footerCoupleName.innerHTML = `${couple.brideFirst} &amp; ${couple.groomFirst}`;
     }
 
     const footerDate = document.getElementById("footer-date");
