@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "name": "MEHENDI",
+      "date": "2027-01-27",
+      "day": "Wednesday",
+      "time": "6:00 PM onwards",
+      "venue": "Chowdhury Family Residence"
+    },
+    {
+      "name": "HALDI",
+      "date": "2027-01-28",
+      "day": "Thursday",
+      "time": "10:00 AM onwards",
+      "venue": "Chowdhury Family Residence"
+    },
+    {
+      "name": "MATI MATKOR",
+      "date": "2027-01-28",
+      "day": "Thursday",
+      "time": "5:00 PM onwards",
+      "venue": "Chowdhury Family Residence"
+    },
+    {
+      "name": "SHUBH VIVAH",
+      "date": "2027-01-29",
+      "day": "Friday",
+      "time": "7:00 PM",
+      "venue": "Kazi Nazrul Islam Institute"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Kazi Nazrul Islam Institute",
+      "category": "Wedding Venue",
+      "address": "Kazi Nazrul Islam Institute, Kanchrapara, North 24 Pgs, WB - 743145",
+      "coordinates": {
+        "latitude": 22.936852,
+        "longitude": 88.452171
+      }
+    }
+  ],
+  "groom": {
+    "name": "MR. SANDIP CHOUDHARY",
+    "relation": "Son of",
+    "parents": {
+      "father": "Shri Khudhiram Choudhury"
+    }
+  },
+  "bride": {
+    "name": "MS. PUNAM CHOWDHURY",
+    "relation": "Daughter of",
+    "parents": {
+      "father": "Shri Pradip Chowdhury"
+    }
+  }
+}

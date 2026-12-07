@@ -1,0 +1,42 @@
+<!-- =======================================================================
+         3. Live Countdown Module
+         ======================================================================= -->
+<section class="countdown-section" id="countdown" aria-labelledby="countdown-title">
+  <div class="container container-narrow">
+    <div class="countdown-card">
+      <div class="countdown-header">
+        <span class="eyebrow">Auspicious Muhurat</span>
+        <h2 class="countdown-title" id="countdown-title">
+          Counting Down to the Wedding Ceremony
+        </h2>
+        <p class="countdown-target-label" id="countdown-target-label"></p>
+      </div>
+
+      <!-- Timer Units -->
+      <div class="countdown-timer-grid" id="countdown-grid" role="timer" aria-live="polite">
+        <div class="countdown-unit">
+          <span class="countdown-number" id="count-days">--</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-separator" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="count-hours">--</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-separator" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="count-minutes">--</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-separator" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="count-seconds">--</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Past Event Message (graceful fallback) -->
+      <div id="countdown-past-msg" class="countdown-past-msg" style="display: none"></div>
+    </div>
+  </div>
+</section>

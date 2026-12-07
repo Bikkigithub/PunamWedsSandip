@@ -1,0 +1,573 @@
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints & Mobile Optimization
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu-drawer {
+    display: none;
+    position: fixed;
+    top: 4.25rem;
+    left: 0;
+    width: 100%;
+    background: var(--color-warm-ivory);
+    border-bottom: 1px solid var(--color-gold-border);
+    box-shadow: var(--shadow-elevated);
+    padding: 1.5rem;
+    z-index: 99;
+  }
+
+  .mobile-menu-drawer.open {
+    display: block;
+  }
+
+  .mobile-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-menu-links a {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-dark-olive-grey);
+  }
+
+  /* Couple Grid */
+  .couple-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .couple-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .couple-feature-photo {
+    max-height: 460px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .couple-feature-photo img {
+    object-position: center 20%;
+  }
+
+  .couple-feature-content {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Viewport Declutter & Polish (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --section-space: clamp(2.25rem, 6vw, 3.5rem);
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 6.5vw, 2.4rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .mandala-divider {
+    margin: 1.25rem auto;
+  }
+
+  /* Navigation & Brand Lockup */
+  .brand-monogram {
+    gap: 0.55rem;
+  }
+
+  .monogram-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 1.05rem;
+  }
+
+  .mobile-menu-drawer {
+    max-height: calc(100vh - 4.25rem);
+    overflow-y: auto;
+  }
+
+  /* Floating Celebration Controls on Mobile */
+  .floating-celebration-bar {
+    bottom: 0.85rem;
+    right: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .confetti-btn {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.78rem;
+    box-shadow: 0 6px 18px rgba(34, 115, 179, 0.4);
+  }
+
+  .petals-toggle-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  /* Hero Section Declutter */
+  .hero-section {
+    padding-top: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero-card {
+    padding: 1.75rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .corner-ornament {
+    width: 48px;
+    height: 48px;
+    opacity: 0.25;
+  }
+
+  .hero-couple-names {
+    font-size: clamp(2.2rem, 8.5vw, 3.2rem);
+    margin-block: 0.35rem 0.75rem;
+  }
+
+  .hero-formal-names {
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-family-statement {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-date-banner {
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-date-banner .date-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero-photo-badge {
+    bottom: 0.65rem;
+    right: 0.65rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.68rem;
+  }
+
+  /* Countdown Grid Clean Alignment */
+  .countdown-section {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .countdown-card {
+    padding: 1.75rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .countdown-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .countdown-title {
+    font-size: clamp(1.45rem, 5.5vw, 1.9rem);
+  }
+
+  .countdown-target-label {
+    font-size: 0.85rem;
+  }
+
+  .countdown-timer-grid {
+    gap: 0.4rem !important;
+  }
+
+  .countdown-unit {
+    min-width: 0 !important;
+    padding: 0.7rem 0.25rem !important;
+    border-radius: var(--radius-sm);
+  }
+
+  .countdown-number {
+    font-size: clamp(1.45rem, 6vw, 1.85rem) !important;
+  }
+
+  .countdown-label {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .countdown-separator {
+    display: none !important;
+  }
+
+  /* Couple Profiles & Feature Card */
+  .couple-grid {
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .profile-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .profile-photo-wrapper {
+    width: clamp(145px, 42vw, 190px);
+    height: clamp(145px, 42vw, 190px);
+    margin-bottom: 1.25rem;
+  }
+
+  .profile-name {
+    font-size: clamp(1.55rem, 5.5vw, 2rem);
+  }
+
+  .couple-feature-card {
+    border-radius: var(--radius-md);
+  }
+
+  .couple-feature-content {
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+  }
+
+  .couple-feature-content .section-title {
+    font-size: clamp(1.6rem, 6vw, 2rem) !important;
+  }
+
+  .couple-feature-content .story-quote {
+    font-size: 1.15rem;
+    margin-block: 0.75rem 1rem;
+  }
+
+  /* Timeline Clean Mobile Cards (No overlapping connectors) */
+  .timeline-container {
+    padding-block: 0.25rem;
+  }
+
+  .timeline-connector {
+    display: none;
+  }
+
+  .timeline-item {
+    display: block;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-marker-node {
+    display: none;
+  }
+
+  .timeline-date-side {
+    display: none; /* Date is integrated inside the card header */
+  }
+
+  .timeline-card {
+    text-align: left !important;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .timeline-item:nth-child(odd) .event-detail-row,
+  .timeline-item:nth-child(even) .event-detail-row {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .event-detail-icon {
+    margin-top: 0.2rem;
+  }
+
+  .timeline-mobile-date-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    background: rgba(34, 115, 179, 0.08);
+    border: 1px solid rgba(34, 115, 179, 0.18);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-royal-cobalt);
+  }
+
+  .event-actions {
+    justify-content: flex-start !important;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .event-actions .btn {
+    width: 100%;
+  }
+
+  /* Places & Venue Map Card */
+  .venue-map-card {
+    padding: 1.65rem 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+  }
+
+  .venue-map-title {
+    font-size: clamp(1.5rem, 6vw, 1.95rem);
+  }
+
+  .venue-map-address {
+    font-size: 0.88rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .venue-directions-btn {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+  }
+
+  .venue-map-frame {
+    height: 310px;
+  }
+
+  /* Places Category Chips Horizontal Smooth Scroll */
+  .filter-tabs-wrapper {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+  }
+
+  .filter-tabs-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-chip {
+    flex-shrink: 0;
+  }
+
+  .search-and-radius-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .search-input-wrapper {
+    min-width: 100%;
+  }
+
+  .radius-filter-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .radius-toggle-btn {
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Directory Clean Card Transformation */
+  .directory-table,
+  .directory-table thead,
+  .directory-table tbody,
+  .directory-table th,
+  .directory-table td,
+  .directory-table tr {
+    display: block;
+  }
+
+  .directory-table thead {
+    display: none;
+  }
+
+  .directory-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .directory-table tr {
+    background: var(--color-warm-ivory);
+    border: 1px solid var(--color-gold-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .directory-table td {
+    padding: 0.25rem 0;
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .directory-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-royal-cobalt);
+    letter-spacing: 0.05em;
+  }
+
+  .directory-table td[data-label="Place Name"] {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(181, 168, 139, 0.25);
+  }
+
+  .directory-table td[data-label="Place Name"]::before {
+    display: none;
+  }
+
+  .directory-table td[data-label="Actions"] {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(181, 168, 139, 0.35);
+    display: block;
+  }
+
+  .directory-table td[data-label="Actions"]::before {
+    display: none;
+  }
+
+  .directory-actions-cell {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .directory-actions-cell .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  #wedding-map {
+    height: 380px;
+  }
+
+  /* RSVP / Closing Card & Footer */
+  .rsvp-card {
+    padding: 2rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .rsvp-statement {
+    font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+    line-height: 1.55;
+    margin-block: 0.75rem 1.35rem;
+  }
+
+  .rsvp-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .rsvp-actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .site-footer {
+    padding-block: 2rem 4.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Extra Small Viewports (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .auspicious-shloka .shloka-main {
+    font-size: 0.88rem;
+    word-spacing: 0.08em;
+  }
+
+  .auspicious-shloka .shloka-sub {
+    font-size: 1.45rem;
+    word-spacing: 0.15em;
+  }
+
+  .hero-card {
+    padding: 1.4rem 0.95rem;
+  }
+
+  .countdown-card {
+    padding: 1.4rem 0.8rem;
+  }
+
+  .countdown-unit {
+    padding: 0.55rem 0.15rem !important;
+  }
+
+  .countdown-number {
+    font-size: 1.35rem !important;
+  }
+
+  .venue-map-card {
+    padding: 1.35rem 0.85rem;
+  }
+
+  .venue-map-frame {
+    height: 260px;
+  }
+}
