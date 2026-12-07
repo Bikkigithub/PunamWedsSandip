@@ -49,7 +49,20 @@ window.WeddingApp = window.WeddingApp || {};
       );
     }
 
-    // 2. Navigation Monogram & Brand
+    // 2. Navigation & Cover Monogram / Brand
+    const coverMonogram = document.getElementById("cover-monogram");
+    if (coverMonogram) coverMonogram.textContent = couple.monogram;
+
+    const coverCoupleNames = document.getElementById("cover-couple-names");
+    if (coverCoupleNames) {
+      coverCoupleNames.innerHTML = `${couple.brideFirst} <span class="ampersand">&amp;</span> ${couple.groomFirst}`;
+    }
+
+    const coverDateText = document.getElementById("cover-date-text");
+    if (coverDateText) {
+      coverDateText.textContent = couple.dateBanner;
+    }
+
     const navMonogram = document.getElementById("nav-monogram");
     if (navMonogram) navMonogram.textContent = couple.monogram;
 

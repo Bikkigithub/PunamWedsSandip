@@ -891,7 +891,20 @@ window.WeddingApp = window.WeddingApp || {};
       );
     }
 
-    // 2. Navigation Monogram & Brand
+    // 2. Navigation & Cover Monogram / Brand
+    const coverMonogram = document.getElementById("cover-monogram");
+    if (coverMonogram) coverMonogram.textContent = couple.monogram;
+
+    const coverCoupleNames = document.getElementById("cover-couple-names");
+    if (coverCoupleNames) {
+      coverCoupleNames.innerHTML = `${couple.brideFirst} <span class="ampersand">&amp;</span> ${couple.groomFirst}`;
+    }
+
+    const coverDateText = document.getElementById("cover-date-text");
+    if (coverDateText) {
+      coverDateText.textContent = couple.dateBanner;
+    }
+
     const navMonogram = document.getElementById("nav-monogram");
     if (navMonogram) navMonogram.textContent = couple.monogram;
 
@@ -1924,6 +1937,8 @@ window.WeddingApp = window.WeddingApp || {};
     confettiBtn.addEventListener("click", () => {
       launchCelebration();
     });
+
+    App.launchCelebration = launchCelebration;
   }
 
   App.setupConfetti = setupConfetti;
@@ -1967,7 +1982,44 @@ window.WeddingApp = window.WeddingApp || {};
     if (typeof App.setupNavigation === "function") {
       App.setupNavigation();
     }
+    setupCoverPage();
     setupScrollAnimations();
+  }
+
+  function setupCoverPage() {
+    const coverEl = document.getElementById("invitation-cover");
+    const openBtn = document.getElementById("open-invitation-btn");
+    if (!coverEl || !openBtn || coverEl.dataset.initialized === "true") return;
+    coverEl.dataset.initialized = "true";
+
+    document.body.classList.add("cover-locked");
+
+    let hasOpened = false;
+    function openCover() {
+      if (hasOpened) return;
+      hasOpened = true;
+
+      coverEl.classList.add("is-opening");
+      document.body.classList.remove("cover-locked");
+
+      if (typeof App.launchCelebration === "function") {
+        App.launchCelebration();
+      }
+
+      const prefersReduced =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.setTimeout(
+        () => {
+          coverEl.hidden = true;
+          coverEl.setAttribute("aria-hidden", "true");
+        },
+        prefersReduced ? 220 : 950,
+      );
+    }
+
+    openBtn.addEventListener("click", openCover);
   }
 
   function setupScrollAnimations() {
@@ -2011,6 +2063,7 @@ window.WeddingApp = window.WeddingApp || {};
   }
 
   async function start() {
+    setupCoverPage();
     // Ensure URL shows /index.html if served at root /
     if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('/')) {
       const target = window.location.pathname + 'index.html' + window.location.search + window.location.hash;

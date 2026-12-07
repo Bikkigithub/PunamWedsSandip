@@ -64,6 +64,7 @@ if (allImagesOk) {
 const sectionFiles = [
   'head.html',
   'celebration-controls.html',
+  'cover.html',
   'header.html',
   '__MAIN_OPEN__',
   'hero.html',

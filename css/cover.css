@@ -1,0 +1,340 @@
+/* --------------------------------------------------------------------------
+   0. Ceremonial Invitation Cover Page & Gatefold Animation
+   -------------------------------------------------------------------------- */
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+#confetti-canvas {
+  z-index: 300;
+}
+
+.invitation-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.85rem, 3vw, 2rem);
+  perspective: 1400px;
+}
+
+.invitation-cover[hidden] {
+  display: none !important;
+}
+
+/* Left & Right Ceremonial Doors */
+.cover-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: var(--color-peach-blush);
+  background-image:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 252, 247, 0.92) 0%,
+      rgba(251, 229, 224, 0.96) 55%,
+      rgba(214, 185, 217, 0.35) 100%
+    );
+  transition:
+    transform 0.95s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.95s ease;
+  will-change: transform;
+  z-index: 1;
+}
+
+.cover-door::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--color-champagne-gold),
+    transparent
+  );
+  opacity: 0.65;
+}
+
+.cover-door-left {
+  left: 0;
+  border-right: 1px solid rgba(181, 168, 139, 0.45);
+}
+
+.cover-door-left::after {
+  right: 14px;
+}
+
+.cover-door-right {
+  right: 0;
+  border-left: 1px solid rgba(181, 168, 139, 0.45);
+}
+
+.cover-door-right::after {
+  left: 14px;
+}
+
+/* Cover Card Container */
+.cover-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+}
+
+.cover-card {
+  position: relative;
+  background: var(--color-warm-ivory);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  text-align: center;
+  overflow: hidden;
+  max-height: calc(100dvh - 1.75rem);
+  overflow-y: auto;
+  animation: coverCardEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cover-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-signature);
+  background-size: 200% 200%;
+  animation: shimmerSweep 8s ease infinite;
+}
+
+.cover-card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(181, 168, 139, 0.28);
+  border-radius: calc(var(--radius-lg) - 6px);
+  pointer-events: none;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-shloka {
+  margin-bottom: 1rem;
+  animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* Royal Monogram Wax Seal */
+.cover-seal {
+  width: 74px;
+  height: 74px;
+  margin-inline: auto;
+  margin-bottom: 1.15rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-champagne-gold);
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fff7f2 65%, #fbe5e0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-display);
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  box-shadow:
+    0 6px 20px rgba(181, 168, 139, 0.3),
+    inset 0 0 0 4px rgba(181, 168, 139, 0.14);
+  animation:
+    fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+    sealGlow 3.2s ease-in-out 1s infinite;
+}
+
+.cover-eyebrow {
+  margin-bottom: 0.45rem;
+  animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.cover-couple-names {
+  font-family: var(--font-serif-display);
+  font-size: clamp(2.35rem, 6vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--color-dark-olive-grey);
+  margin-bottom: 0.25rem;
+  animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.cover-couple-names .ampersand {
+  font-family: var(--font-serif-heading);
+  font-style: italic;
+  color: var(--color-coral-rose);
+  font-size: 0.85em;
+  margin-inline: 0.18em;
+}
+
+.cover-divider {
+  margin-block: 1rem;
+  animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
+
+.cover-date-text {
+  font-family: var(--font-serif-heading);
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  letter-spacing: 0.14em;
+  color: var(--color-gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+  animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+/* Animated Open Invitation Button */
+.cover-open-btn {
+  position: relative;
+  overflow: visible;
+  padding: 0.95rem 2.2rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  animation:
+    fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both,
+    btnFloat 2.8s ease-in-out 1.3s infinite;
+}
+
+.cover-btn-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(243, 158, 153, 0.55);
+  animation: btnRipplePulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.cover-btn-arrow {
+  transition: transform var(--motion-standard);
+}
+
+.cover-open-btn:hover .cover-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Opening State Animation */
+.invitation-cover.is-opening {
+  pointer-events: none;
+}
+
+.invitation-cover.is-opening .cover-stage {
+  opacity: 0;
+  transform: scale(1.06) translateY(-18px);
+}
+
+.invitation-cover.is-opening .cover-door-left {
+  transform: translateX(-102%);
+}
+
+.invitation-cover.is-opening .cover-door-right {
+  transform: translateX(102%);
+}
+
+@keyframes coverCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sealGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 20px rgba(181, 168, 139, 0.3),
+      inset 0 0 0 4px rgba(181, 168, 139, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 8px 28px rgba(243, 158, 153, 0.42),
+      0 0 0 6px rgba(251, 229, 224, 0.55),
+      inset 0 0 0 4px rgba(181, 168, 139, 0.22);
+  }
+}
+
+@keyframes btnFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes btnRipplePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.12, 1.32);
+    opacity: 0;
+  }
+}
+
+/* Small Screen Cover Sizing */
+@media (max-width: 768px) {
+  .cover-card {
+    padding: 1.75rem 1.15rem;
+    border-radius: var(--radius-md);
+  }
+
+  .cover-card::after {
+    inset: 7px;
+    border-radius: calc(var(--radius-md) - 4px);
+  }
+
+  .cover-seal {
+    width: 62px;
+    height: 62px;
+    font-size: 1.25rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cover-couple-names {
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+  }
+
+  .cover-date-text {
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.35rem;
+  }
+
+  .cover-open-btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 0.85rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-cover.is-opening .cover-door-left,
+  .invitation-cover.is-opening .cover-door-right,
+  .invitation-cover.is-opening .cover-stage {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+    opacity: 0;
+  }
+}

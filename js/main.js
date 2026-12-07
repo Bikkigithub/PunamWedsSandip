@@ -35,7 +35,44 @@ window.WeddingApp = window.WeddingApp || {};
     if (typeof App.setupNavigation === "function") {
       App.setupNavigation();
     }
+    setupCoverPage();
     setupScrollAnimations();
+  }
+
+  function setupCoverPage() {
+    const coverEl = document.getElementById("invitation-cover");
+    const openBtn = document.getElementById("open-invitation-btn");
+    if (!coverEl || !openBtn || coverEl.dataset.initialized === "true") return;
+    coverEl.dataset.initialized = "true";
+
+    document.body.classList.add("cover-locked");
+
+    let hasOpened = false;
+    function openCover() {
+      if (hasOpened) return;
+      hasOpened = true;
+
+      coverEl.classList.add("is-opening");
+      document.body.classList.remove("cover-locked");
+
+      if (typeof App.launchCelebration === "function") {
+        App.launchCelebration();
+      }
+
+      const prefersReduced =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.setTimeout(
+        () => {
+          coverEl.hidden = true;
+          coverEl.setAttribute("aria-hidden", "true");
+        },
+        prefersReduced ? 220 : 950,
+      );
+    }
+
+    openBtn.addEventListener("click", openCover);
   }
 
   function setupScrollAnimations() {
@@ -79,6 +116,7 @@ window.WeddingApp = window.WeddingApp || {};
   }
 
   async function start() {
+    setupCoverPage();
     // Ensure URL shows /index.html if served at root /
     if (window.location.protocol.startsWith('http') && window.location.pathname.endsWith('/')) {
       const target = window.location.pathname + 'index.html' + window.location.search + window.location.hash;

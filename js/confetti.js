@@ -121,6 +121,8 @@ window.WeddingApp = window.WeddingApp || {};
     confettiBtn.addEventListener("click", () => {
       launchCelebration();
     });
+
+    App.launchCelebration = launchCelebration;
   }
 
   App.setupConfetti = setupConfetti;
