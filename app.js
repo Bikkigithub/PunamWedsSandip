@@ -879,7 +879,7 @@ window.WeddingApp = window.WeddingApp || {};
 
     // 1. Page Title & Meta Description
     if (couple.coupleNames) {
-      document.title = `${couple.coupleNames} — Wedding Invitation & Celebrations`;
+      document.title = `${couple.coupleNames} — Wedding Invitation`;
     }
     const metaDesc =
       document.getElementById("meta-description") ||
