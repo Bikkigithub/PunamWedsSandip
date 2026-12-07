@@ -18,4 +18,10 @@
   .petals-toggle-btn {
     display: none !important;
   }
+
+  .reveal-on-scroll,
+  .countdown-card.reveal-on-scroll .countdown-unit {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

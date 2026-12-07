@@ -35,6 +35,47 @@ window.WeddingApp = window.WeddingApp || {};
     if (typeof App.setupNavigation === "function") {
       App.setupNavigation();
     }
+    setupScrollAnimations();
+  }
+
+  function setupScrollAnimations() {
+    const targets = document.querySelectorAll(
+      ".section-header, .countdown-card, .profile-card, .couple-feature-card, .timeline-item, .venue-map-card, .rsvp-card",
+    );
+    if (!targets.length) return;
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    // Apply subtle stagger for grouped cards
+    document.querySelectorAll(".profile-card").forEach((el, idx) => {
+      el.style.transitionDelay = `${idx * 120}ms`;
+    });
+    document.querySelectorAll(".timeline-item").forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 90, 270)}ms`;
+    });
+
+    targets.forEach((el) => el.classList.add("reveal-on-scroll"));
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+    );
+
+    targets.forEach((el) => observer.observe(el));
   }
 
   async function start() {

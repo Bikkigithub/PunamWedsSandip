@@ -240,3 +240,146 @@
   margin-top: 0.75rem;
   font-weight: 400;
 }
+
+/* --------------------------------------------------------------------------
+   Luxury Stationery Animations & Scroll Reveals
+   -------------------------------------------------------------------------- */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mandalaRotateSlow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes softBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes drawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient Ornament & Accent Motion */
+.mandala-bg-watermark {
+  animation: mandalaRotateSlow 90s linear infinite;
+}
+
+.ornament-lotus,
+.mandala-icon-sm {
+  animation: softBreath 4.5s ease-in-out infinite;
+}
+
+.countdown-card::before,
+.rsvp-card::before,
+.venue-map-card::before,
+.timeline-item.principal-event .timeline-card::before {
+  background-size: 200% 200%;
+  animation: shimmerSweep 8s ease infinite;
+}
+
+/* Hero Staggered Entrance */
+.hero-card {
+  animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-text-block > * {
+  animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-text-block > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-text-block > *:nth-child(2) { animation-delay: 0.16s; }
+.hero-text-block > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-text-block > *:nth-child(4) { animation-delay: 0.30s; }
+.hero-text-block > *:nth-child(5) { animation-delay: 0.36s; }
+.hero-text-block > *:nth-child(6) { animation-delay: 0.42s; }
+.hero-text-block > *:nth-child(7) { animation-delay: 0.48s; }
+.hero-text-block > *:nth-child(8) { animation-delay: 0.54s; }
+
+.hero-photo-wrapper {
+  animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+/* Scroll-Triggered Section & Card Reveals */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-card.reveal-on-scroll {
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow var(--motion-standard);
+}
+
+.profile-card.reveal-on-scroll:hover {
+  transition-delay: 0s !important;
+}
+
+.countdown-card.reveal-on-scroll .countdown-unit {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--motion-fast);
+}
+
+.countdown-card.reveal-on-scroll.is-visible .countdown-unit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.countdown-card.reveal-on-scroll.is-visible .countdown-unit:nth-child(1) { transition-delay: 0.1s; }
+.countdown-card.reveal-on-scroll.is-visible .countdown-unit:nth-child(3) { transition-delay: 0.18s; }
+.countdown-card.reveal-on-scroll.is-visible .countdown-unit:nth-child(5) { transition-delay: 0.26s; }
+.countdown-card.reveal-on-scroll.is-visible .countdown-unit:nth-child(7) { transition-delay: 0.34s; }
