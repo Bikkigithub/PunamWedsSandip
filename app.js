@@ -1992,6 +1992,7 @@ window.WeddingApp = window.WeddingApp || {};
     if (!coverEl || !openBtn || coverEl.dataset.initialized === "true") return;
     coverEl.dataset.initialized = "true";
 
+    document.documentElement.classList.add("cover-locked");
     document.body.classList.add("cover-locked");
 
     let hasOpened = false;
@@ -2000,6 +2001,7 @@ window.WeddingApp = window.WeddingApp || {};
       hasOpened = true;
 
       coverEl.classList.add("is-opening");
+      document.documentElement.classList.remove("cover-locked");
       document.body.classList.remove("cover-locked");
 
       if (typeof App.launchCelebration === "function") {
